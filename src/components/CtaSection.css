@@ -1,0 +1,147 @@
+/* ══════════════════════════════════════════════
+   CTA SECTION
+══════════════════════════════════════════════ */
+.cta-section {
+  position: relative;
+  width: 100%;
+  min-height: 50vh;
+  background: #050508;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 6vw;
+  overflow: hidden;
+}
+
+/* Full-canvas particle layer */
+.cta-particles {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Thin glowing lines top & bottom of section */
+.cta-line {
+  position: absolute;
+  left: 0; right: 0;
+  height: 1px;
+  z-index: 1;
+}
+.cta-line--top {
+  top: 0;
+  background: linear-gradient(to right, transparent 0%, rgba(0,229,255,0.25) 30%, rgba(255,215,0,0.2) 70%, transparent 100%);
+}
+.cta-line--bottom {
+  bottom: 0;
+  background: linear-gradient(to right, transparent 0%, rgba(255,215,0,0.2) 30%, rgba(0,229,255,0.25) 70%, transparent 100%);
+}
+
+/* ── The central card ── */
+.cta-card {
+  position: relative;
+  z-index: 2;
+  max-width: 720px;
+  width: 100%;
+  background: rgba(255,255,255,0.025);
+  border: 1px solid rgba(255,255,255,0.09);
+  border-radius: 16px;
+  padding: 64px 56px;
+  text-align: center;
+  backdrop-filter: blur(6px);
+  box-shadow:
+    0 0 0 1px rgba(0,229,255,0.05),
+    0 8px 60px rgba(0,0,0,0.5),
+    inset 0 0 60px rgba(0,229,255,0.02);
+  animation: cardPulse 6s ease-in-out infinite;
+}
+
+@keyframes cardPulse {
+  0%, 100% { box-shadow: 0 0 0 1px rgba(0,229,255,0.05), 0 8px 60px rgba(0,0,0,0.5), inset 0 0 60px rgba(0,229,255,0.02); }
+  50%       { box-shadow: 0 0 0 1px rgba(0,229,255,0.14), 0 8px 80px rgba(0,0,0,0.6), inset 0 0 80px rgba(0,229,255,0.05); }
+}
+
+/* Animated border glow */
+.cta-card-border {
+  position: absolute;
+  inset: -1px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(0,229,255,0.15), transparent 40%, rgba(255,215,0,0.1) 100%);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  padding: 1px;
+  pointer-events: none;
+  animation: borderRotate 8s linear infinite;
+}
+@keyframes borderRotate {
+  from { filter: hue-rotate(0deg); }
+  to   { filter: hue-rotate(360deg); }
+}
+
+/* Headline */
+.cta-headline {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(1.8rem, 3.5vw, 2.9rem);
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  margin: 0 0 20px;
+  text-shadow: 0 0 60px rgba(255,255,255,0.08);
+}
+
+/* Subtitle */
+.cta-sub {
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: rgba(255,255,255,0.5);
+  font-weight: 300;
+  margin: 0 0 36px;
+  max-width: 520px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* CTA button */
+.cta-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 44px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #000;
+  background: #00e5ff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform 0.25s, box-shadow 0.25s;
+  box-shadow: 0 0 30px rgba(0,229,255,0.5), 0 4px 20px rgba(0,0,0,0.4);
+}
+.cta-btn:hover {
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 0 55px rgba(0,229,255,0.75), 0 6px 28px rgba(0,0,0,0.4);
+}
+.cta-btn:active { transform: translateY(0) scale(0.99); }
+
+.cta-btn-text { position: relative; z-index: 1; }
+
+/* Sweep shine on hover */
+.cta-btn-glow {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,0.35) 50%, transparent 60%);
+  transform: translateX(-100%);
+  transition: transform 0.5s ease;
+}
+.cta-btn:hover .cta-btn-glow { transform: translateX(100%); }
+
+@media (max-width: 640px) {
+  .cta-card { padding: 44px 28px; }
+}
